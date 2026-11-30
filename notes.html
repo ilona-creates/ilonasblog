@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Short &amp; Long writing</title>
+<title>Writing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -104,6 +104,11 @@ main .wrap{max-width:calc(36em + 64px)}
 .note .text{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--body)}
 .note .text p{margin:0 0 1.05em}
 .note .text a{color:#1a47e5;text-decoration:none}.note .text a:hover{text-decoration:underline}
+/* a quote: one line of larger type, with purple quote marks */
+.note.quote .text{font-family:var(--sans);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.note.quote .text p{margin:0}
+.note.quote .text p::before{content:"“";color:#5a55c8}
+.note.quote .text p::after{content:"”";color:#5a55c8}
 /* Short / Long label, long pieces open in a pop-up */
 .note.is-long .text{max-height:var(--preview,70vh);overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .read-btn{display:none;font:inherit;font-size:17px;font-weight:600;color:var(--ink-soft);background:#fff;border:1.5px solid #c9ccd2;border-radius:4px;padding:11px 26px;min-height:48px;cursor:pointer;margin-top:8px;transition:border-color .2s ease,color .2s ease}
@@ -131,7 +136,7 @@ body.locked{overflow:hidden}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ilona Melnychuk">
-<meta property="og:title" content="Short &amp; Long writing">
+<meta property="og:title" content="Writing">
 <meta property="og:image" content="https://ilonamelnychuk.com/img/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -169,6 +174,35 @@ body.locked{overflow:hidden}
 
     <!-- Copy this block for each new note, newest first. Long pieces get a "Read the full piece" button automatically.
          The title is optional: without an <h2>, the side panel shows the opening words. -->
+    <article class="note quote" id="explore-your-curiosities">
+      <time class="date" datetime="2026-11-30">30 November, 2026</time>
+      <div class="text">
+        <p>Explore your curiosities</p>
+      </div>
+      <p class="place">Phnom Penh, 15:00 ICT</p>
+    </article>
+
+    <article class="note" id="consistency-is-noticed">
+      <time class="date" datetime="2026-11-30">30 November, 2026</time>
+      <h2><a href="#consistency-is-noticed">Consistency is something we notice by looking back at what we have been doing (not something we plan to be)</a></h2>
+      <div class="text">
+        <p>I don’t think that being consistent is something you decide to do. I think you become consistent by doing what you want to do and then you notice that you have been consistent. It’s a pattern you notice happening in the past, not an artificial plan you make for the future.</p>
+        <p>And it’s possible to find something we’re consistent at by listening to ourselves and doing what we want to do. So when we ‘fail’ at being consistent it means we were not listening to what we actually wanted to do.</p>
+        <p>We can’t force ourselves to do something we don’t want to do. It may work for a little while but then it just becomes too painful to keep going and we stop. I don’t think we ‘fail’, I think we just stop.</p>
+        <p>And it makes sense that if you’re trying to force yourself to do something you don’t want to do that you notice something is off and you stop. It’s like our way to tell ourselves that we’re not aligned with ourselves.</p>
+        <p>If we think about the things we do naturally consistently, we don’t need to force ourselves to do them, we just do them and notice that we’ve been consistent. Yes it may take some effort to do certain things because of context switching but still we don’t do them with the pain and dread that we force ourselves to do the things we think we ‘should’ do.</p>
+        <p>Also, what consistency means in terms of frequency, is different for different people. I used to think I was not consistent with my running. But, I’ve been running since I was 13 or so. I just ran this morning.</p>
+        <p>But before I thought that I was not consistent if I was not running on some ‘consistent’ schedule like 3 times a week for weeks, or months. Now, I see I’ve been consistent, in my own way, in a way that feels good to me.</p>
+        <p>And if I had forced it, I may have stopped running altogether by now from the shame of being so ‘inconsistent’. Because ‘what’s the point?’ of doing something inconsistently, eh? Because it makes me happy that way. That’s all.</p>
+        <p>Also for my writing. Before I got an idea to write every day, like Seth Godin. But I never managed it. In fact, the moment I had this idea to write every day I stopped wanting to write at all. Now listening to what I want, what makes me feel good, I look forward to writing.</p>
+        <p>I don’t have any schedule. I just write when I feel like I want to. Like I eat when I’m hungry. I’ve written for whole days sometimes, every day other times, sometimes I just don’t want to, and I don’t and I don’t make myself feel bad for not wanting to.</p>
+        <p>If I made myself feel bad for not writing, like with other things, I’d feel like I’m restarting again from scratch, and like I’m not progressing. But I am. Every time I do the thing I progress.</p>
+        <p>Doing it this way I’ve noticed that I’ve been writing more than before and I’ve been enjoying it more. I feel like I’m also able to express myself more because I don’t feel like I need to express something on a schedule, I just do when I have something to say, and I don’t when I don’t.</p>
+        <p>So that’s my opinion about consistency. It’s not something you plan to do, it’s something you notice when you do what you want to do. And there’s no schedule to be consistent. It’s whatever way helps you express what you want to express. It all comes from listening to ourselves.</p>
+      </div>
+      <p class="place">Phnom Penh, 14:56 ICT</p>
+    </article>
+
     <article class="note" id="most-interesting-person">
       <time class="date" datetime="2026-11-26">26 November, 2026</time>
       <h2><a href="#most-interesting-person">The most interesting person is you.</a></h2>
