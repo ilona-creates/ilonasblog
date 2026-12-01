@@ -141,7 +141,9 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 <script src="videos.js"></script>
 <script>
 {
-  VID.grid(document.getElementById('grid'), 'long');
+  const render = () => VID.grid(document.getElementById('grid'), 'long');
+  VID.watch(render);
+  render();
 }
 </script>
 </body>

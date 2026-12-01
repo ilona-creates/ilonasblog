@@ -126,6 +126,13 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .why-back:hover{color:var(--ink)}
 @keyframes whyup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.why-inner{animation:none}}
+.v-row-soon{display:flex;gap:var(--gap)}
+.v-row-soon .v-card-long{flex:0 0 calc((100% - var(--gap)) / 2)}
+.v-row-soon .v-card-shorts{flex:0 0 calc((100% - 3 * var(--gap)) / 4)}
+@media (max-width:720px){.v-row-soon .v-card-long{flex-basis:calc((100% - var(--gap)) / 1.15)}.v-row-soon .v-card-shorts{flex-basis:calc((100% - 2 * var(--gap)) / 2.6)}}
+.v-soon::before{display:none}
+.v-soon:hover .v-pic{border-color:#e3e5e8}
+.v-soon-tag{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.94);color:#5a55c8;font-family:'Roboto',Arial,sans-serif;font-weight:500;font-size:13px;line-height:1.4}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -164,6 +171,12 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
       </div>
       <div class="v-row v-row-long" id="row-long"></div>
     </section>
+    <section class="v-section" aria-labelledby="h-soon">
+      <div class="v-head">
+        <h2 id="h-soon">Coming soon</h2>
+      </div>
+      <div class="v-row v-row-soon" id="row-soon"></div>
+    </section>
     <p class="why-link-wrap"><a class="why-link" href="#why">Why did I create this page that looks so much like YouTube?</a></p>
   </div>
 </main>
@@ -183,8 +196,13 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 <script src="videos.js"></script>
 <script>
 {
-  VID.row(document.getElementById('row-shorts'), 'shorts', 'shorts.html');
-  VID.row(document.getElementById('row-long'), 'long', 'long-videos.html');
+  const render = () => {
+    VID.row(document.getElementById('row-shorts'), 'shorts', 'shorts.html');
+    VID.row(document.getElementById('row-long'), 'long', 'long-videos.html');
+    VID.soon(document.getElementById('row-soon'));
+  };
+  VID.watch(render);   // videos that have gone public move up on their own
+  render();
   VID.arrows(document.getElementById('row-shorts'), document.getElementById('prev-shorts'), document.getElementById('next-shorts'));
   VID.arrows(document.getElementById('row-long'), document.getElementById('prev-long'), document.getElementById('next-long'));
   // "Why this page" pop-up: opens from the link, closes with Back or Esc

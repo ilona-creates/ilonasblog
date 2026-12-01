@@ -1,17 +1,23 @@
-/* Videos: the only place to add a video is the two lists below, newest first.
+/* Videos: the only place to add a video is the lists below, newest first.
    Each video:  { title: '...', date: 'YYYY-MM-DD', url: 'the YouTube link', thumb: 'img/videos/your-picture.jpg (optional)' }
    A YouTube link (watch, youtu.be or shorts) plays right in its box, and its picture from YouTube is used unless you give a thumb.
-   Any other link opens where the video is hosted. */
+   Any other link opens where the video is hosted.
+   soon: videos that are still private on YouTube. They show in the Coming soon section and do not play.
+   Give each one kind: 'long' or 'shorts' for its picture shape.
+   Nothing else to do when it goes public: each time the page opens it asks YouTube whether the video is public yet,
+   and if it is, the video moves up to long or shorts by itself. (You can also move the line by hand.) */
 window.VIDEOS = {
   shorts: [
     { title: 'Now I realise it was not about the gear', date: '2026-11-25', url: 'https://youtu.be/odSNW7znj14', thumb: 'img/videos/short-1.jpg' },
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
-    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-01', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg' },
-    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-01', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg' },
     { title: 'Creating without fear, and a story about this courage overflowing into daily life', date: '2026-12-01', url: 'https://youtu.be/PVK8vV4FF-A', thumb: 'img/videos/long-2.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
+  ],
+  soon: [
+    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-01', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg', kind: 'long' },
+    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-01', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg', kind: 'long' }
   ]
 };
 
@@ -144,6 +150,66 @@ window.VID = (() => {
       html += `<a class="v-card v-all" href="${allPage}"><span class="v-pic v-pic-${kind} v-all-box">See all</span></a>`;
     }
     el.innerHTML = html;
+    el.dispatchEvent(new Event('scroll'));  // arrows re-check after a redraw
+  };
+
+  // Is a Coming soon video public yet? Ask YouTube (its public embed check): 200 means yes,
+  // 401 / 403 / 404 mean not yet. If the check cannot be made at all, leave things as they are.
+  const CACHE_PUBLIC = 24 * 60 * 60 * 1000, CACHE_NOT_YET = 10 * 60 * 1000;
+  const remember = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const recall = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const cached = (id) => {
+    const t = Number(recall('vid-public-' + id) || 0), n = Number(recall('vid-notyet-' + id) || 0), now = Date.now();
+    if (t && now - t < CACHE_PUBLIC) return true;
+    if (n && now - n < CACHE_NOT_YET) return false;
+    return null;
+  };
+  const isPublic = async (id) => {
+    const c = cached(id);
+    if (c !== null) return c;
+    try {
+      const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://youtu.be/' + id));
+      if (r.ok) { remember('vid-public-' + id, String(Date.now())); return true; }
+      if (r.status === 401 || r.status === 403 || r.status === 404) { remember('vid-notyet-' + id, String(Date.now())); return false; }
+    } catch (e) {}
+    return null;
+  };
+  // A video that is public moves from soon to long or shorts
+  const promote = (v) => {
+    const list = window.VIDEOS.soon, i = list.indexOf(v);
+    if (i < 0) return;
+    list.splice(i, 1);
+    const kind = v.kind === 'shorts' ? 'shorts' : 'long';
+    delete v.kind;
+    (window.VIDEOS[kind] = window.VIDEOS[kind] || []).push(v);
+  };
+  // Call before the first render: videos already known to be public move at once,
+  // then YouTube is asked about the rest and the page is drawn again if any of them changed.
+  const watch = (render) => {
+    const soonList = window.VIDEOS.soon || [];
+    soonList.slice().forEach(v => { const id = ytId(v); if (id && cached(id) === true) promote(v); });
+    const waiting = (window.VIDEOS.soon || []).filter(v => ytId(v));
+    if (!waiting.length) return;
+    Promise.all(waiting.map(async v => {
+      const ok = await isPublic(ytId(v));
+      if (ok === true) { promote(v); return true; }
+      return false;
+    })).then(res => { if (res.some(Boolean)) render(); });
+  };
+
+  // Coming soon: private videos, shown but not playable. The section hides itself when empty.
+  const soon = (el) => {
+    const items = sorted(window.VIDEOS.soon || []);
+    const section = el.closest('.v-section');
+    if (!items.length) { if (section) section.hidden = true; return; }
+    el.innerHTML = items.map(v => {
+      const kind = v.kind === 'shorts' ? 'shorts' : 'long';
+      return `<div class="v-card v-soon v-card-${kind}">
+      <span class="v-pic v-pic-${kind}">${picture(v, kind)}<span class="v-soon-tag">Coming soon</span></span>
+      <span class="v-title">${esc(v.title)}</span>
+      <time class="v-date" datetime="${esc(v.date)}">${date(v.date)}</time>
+    </div>`;
+    }).join('');
   };
 
   // A full page of every video, in a grid
@@ -166,5 +232,5 @@ window.VID = (() => {
     update();
   };
 
-  return { row, grid, arrows };
+  return { row, grid, arrows, soon, watch };
 })();
