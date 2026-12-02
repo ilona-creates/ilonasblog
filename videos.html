@@ -129,10 +129,17 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .v-row-soon{display:flex;gap:var(--gap)}
 .v-row-soon .v-card-long{flex:0 0 calc((100% - var(--gap)) / 2)}
 .v-row-soon .v-card-shorts{flex:0 0 calc((100% - 3 * var(--gap)) / 4)}
-@media (max-width:720px){.v-row-soon .v-card-long{flex-basis:calc((100% - var(--gap)) / 1.15)}.v-row-soon .v-card-shorts{flex-basis:calc((100% - 2 * var(--gap)) / 2.6)}}
+@media (max-width:900px){.v-row-soon .v-card-long{flex-basis:calc((100% - var(--gap)) / 1.15)}.v-row-soon .v-card-shorts{flex-basis:calc((100% - 2 * var(--gap)) / 2.6)}}
+/* when a row holds more than fits, show a slice of the next video at its right edge */
+@media (min-width:901px){
+  .v-row-shorts.v-more{grid-auto-columns:calc((100% - 4 * var(--gap)) / 4.3)}
+  .v-row-long.v-more{grid-auto-columns:calc((100% - 2 * var(--gap)) / 2.3)}
+  .v-row-soon.v-more .v-card-long{flex-basis:calc((100% - 2 * var(--gap)) / 2.3)}
+  .v-row-soon.v-more .v-card-shorts{flex-basis:calc((100% - 4 * var(--gap)) / 4.3)}
+}
 .v-soon::before{display:none}
 .v-soon:hover .v-pic{border-color:#e3e5e8}
-.v-soon-tag{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.94);color:#5a55c8;font-family:'Roboto',Arial,sans-serif;font-weight:500;font-size:13px;line-height:1.4}
+.v-soon-tag{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:4px;background:rgba(90,85,200,.88);color:#fff;font-family:'Roboto',Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -193,6 +200,7 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 </div>
 <footer class="page">© Ilona Melnychuk</footer>
 <script src="writing.js"></script>
+<script src="transcripts.js"></script>
 <script src="videos.js"></script>
 <script>
 {

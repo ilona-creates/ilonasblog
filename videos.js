@@ -3,7 +3,7 @@
    A YouTube link (watch, youtu.be or shorts) plays right in its box, and its picture from YouTube is used unless you give a thumb.
    Any other link opens where the video is hosted.
    soon: videos that are still private on YouTube. They show in the Coming soon section and do not play.
-   Give each one kind: 'long' or 'shorts' for its picture shape.
+   Give each one kind: 'long' or 'shorts' for its picture shape, and scheduled: 'YYYY-MM-DD' for the day it goes live (shown on its card).
    Nothing else to do when it goes public: each time the page opens it asks YouTube whether the video is public yet,
    and if it is, the video moves up to long or shorts by itself. (You can also move the line by hand.) */
 window.VIDEOS = {
@@ -12,12 +12,12 @@ window.VIDEOS = {
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
-    { title: 'Creating without fear, and a story about this courage overflowing into daily life', date: '2026-12-01', url: 'https://youtu.be/PVK8vV4FF-A', thumb: 'img/videos/long-2.jpg' },
+    { title: 'Living in alignment with myself has been helpful for creating and business, but also in my daily life', date: '2026-12-01', url: 'https://youtu.be/PVK8vV4FF-A', thumb: 'img/videos/long-2.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
   ],
   soon: [
-    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-01', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg', kind: 'long' },
-    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-01', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg', kind: 'long' }
+    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-01', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg', kind: 'long', scheduled: '2026-12-03' },
+    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-01', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg', kind: 'long', scheduled: '2026-12-02' }
   ]
 };
 
@@ -41,6 +41,77 @@ window.VID = (() => {
     return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '';
   };
 
+  // Preview mode: only when the page is opened inside Claude (the artifact), never on ilonamelnychuk.com.
+  // It lets the owner open the video page of a Coming soon video to see how it will look.
+  const PREVIEW = /claudeusercontent\.com$|claude\.ai$/.test(location.hostname);
+
+  // Transcripts live in transcripts.js, keyed by YouTube id
+  const transcriptOf = (id) => { const t = (window.TRANSCRIPTS || {})[id]; return t && t.length ? t : null; };
+  const findVideo = (id) => {
+    const all = [].concat(window.VIDEOS.shorts || [], window.VIDEOS.long || [], window.VIDEOS.soon || []);
+    return all.find(v => ytId(v) === id) || null;
+  };
+  // A box under the video: first two lines of the transcript, and See more to open all of it
+  const snippet = (id) => {
+    const tr = id && transcriptOf(id);
+    if (!tr) return '';
+    return `<button type="button" class="v-trsnip" data-tr="${esc(id)}" aria-label="Read the full transcript"><span class="v-trsnip-label">Transcript</span><span class="v-trsnip-text">${esc(tr[0].text)}</span><span class="v-trmore">See more</span></button>`;
+  };
+  // The same box on a Coming soon card: nothing to open until the video is live
+  const snippetOff = (id) => {
+    const tr = id && transcriptOf(id);
+    if (!tr) return '';
+    return `<div class="v-trsnip-off"><span class="v-trsnip-label">Transcript</span><span class="v-trsnip-text">${esc(tr[0].text)}</span><span class="v-trmore">See more</span></div>`;
+  };
+  const trLines = (tr, clickable) => tr.map(e => {
+    const stamp = !e.t ? '' : (clickable
+      ? `<button type="button" class="v-ts" data-s="${Number(e.s) || 0}">${esc(e.t)}</button>`
+      : `<span class="v-trt">${esc(e.t)}</span>`) + ' ';
+    return `<p class="v-trline">${stamp}<span class="v-trx">${esc(e.text)}</span></p>`;
+  }).join('');
+
+  // Styles for the transcript button, the transcript pop-up and the panel beside the big video
+  const css = `
+.v-trsnip{display:block;width:100%;margin-top:10px;padding:10px 12px;text-align:left;font-family:'Roboto',Arial,sans-serif;color:#0f0f0f;background:#f6f6f8;border:1px solid #e3e5e8;border-radius:6px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.v-trsnip:hover{border-color:#c9ccd2;background:#f1f1f5}
+.v-trsnip:focus-visible,.v-ts:focus-visible{outline:2px solid #5a55c8;outline-offset:2px}
+.v-trsnip-label{display:block;margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5a55c8}
+.v-trsnip-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:#3c3c3c}
+.v-trmore{display:inline-block;margin-top:6px;font-size:13px;font-weight:500;color:#6b6f76;text-decoration:underline;text-decoration-color:rgba(107,111,118,.4);text-underline-offset:3px}
+.v-trsnip:hover .v-trmore{color:#3c3c3c;text-decoration-color:#3c3c3c}
+.v-trsnip-off{display:block;width:100%;margin-top:10px;padding:10px 12px;font-family:'Roboto',Arial,sans-serif;background:#f6f6f8;border:1px solid #e3e5e8;border-radius:6px}
+.v-trsnip-off .v-trmore{color:#a3a7ad;text-decoration:none}
+body.v-locked{overflow:hidden}
+.v-trpop{position:fixed;inset:0;z-index:80;display:none;background:#fff}
+.v-trpop.open{display:block}
+.v-trbox{height:100%;overflow-y:auto;padding:96px 24px 80px;overscroll-behavior:contain}
+.v-trbox:focus{outline:none}
+.v-trinner{max-width:36em;margin:0 auto;font-family:'Roboto',Arial,sans-serif}
+.v-trinner h2{font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;color:#0f0f0f}
+.v-trmeta{font-size:15px;color:#606060;margin:0 0 32px}
+.v-trinner .v-trline{font-size:18px;line-height:1.6;color:#0f0f0f;margin:0 0 1.1em}
+.v-trt{font-weight:700;color:#5a55c8;font-variant-numeric:tabular-nums}
+.v-trback{position:fixed;top:clamp(12px,2.5vw,28px);right:clamp(12px,3vw,32px);font-family:'Roboto',Arial,sans-serif;font-size:15px;color:#606060;background:#fff;border:0;border-radius:4px;padding:10px 12px;min-height:44px;cursor:pointer}
+.v-trback:hover{color:#0f0f0f}
+.v-bigview{overflow-y:auto}
+.v-bigview.has-tr{align-items:flex-start}
+.v-bigmain{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+.v-bigmain.has-tr .v-bigframe-long{width:min(1100px,100%,calc((100vh - 220px) * 16 / 9))}
+.v-bigtr{flex:none;width:min(720px,100%);padding-bottom:48px}
+.v-bigtr-in{font-family:'Roboto',Arial,sans-serif}
+.v-bigframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-bigframe .v-soon-tag{top:12px;left:12px;font-size:13px;padding:4px 10px}
+.v-bigtr-title{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.005em;color:#0f0f0f;margin:0 0 6px;text-wrap:balance}
+.v-bigtr-meta{font-size:14px;color:#606060;margin:0 0 24px}
+.v-bigtr h3{font-size:18px;font-weight:700;color:#0f0f0f;margin:0 0 14px}
+.v-bigtr .v-trline{font-size:15px;line-height:1.55;color:#0f0f0f;margin:0 0 1em}
+.v-ts{font:inherit;font-weight:700;font-variant-numeric:tabular-nums;color:#5a55c8;background:none;border:0;padding:0;margin:0 4px 0 0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(90,85,200,.35);text-underline-offset:3px}
+.v-ts:hover{text-decoration-color:#5a55c8}
+@media (max-width:720px){.v-bigtr .v-trline{font-size:16px}}`;
+  const styleEl = document.createElement('style');
+  styleEl.textContent = css;
+  document.head.appendChild(styleEl);
+
   // A YouTube video plays right in its box; any other link opens where the video is hosted
   const card = (v, kind) => {
     const id = ytId(v);
@@ -52,6 +123,7 @@ window.VID = (() => {
       </span>
       <span class="v-title">${esc(v.title)}</span>
       <time class="v-date" datetime="${esc(v.date)}">${date(v.date)}</time>
+      ${snippet(id)}
     </div>`;
     }
     const external = v.url && v.url !== '#';
@@ -62,7 +134,7 @@ window.VID = (() => {
     </a>`;
   };
 
-  const embed = (id) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  const embed = (id, start) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1${start ? '&start=' + Number(start) : ''}&playsinline=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 
   // Tap a box to play it there; only one video plays at a time
   let playing = null;
@@ -70,13 +142,15 @@ window.VID = (() => {
 
   // Bigger: the video plays large on a white screen; Back or Esc returns to the page
   let big = null, lastFocus = null;
-  const openBig = (id, kind) => {
+  const openBig = (id, kind, notYet) => {
     stopBox();
+    const sv = notYet ? findVideo(id) : null;
+    if (notYet) kind = sv && sv.kind === 'shorts' ? 'shorts' : 'long';
     if (!big) {
       big = document.createElement('div');
       big.className = 'v-bigview';
       big.setAttribute('role', 'dialog'); big.setAttribute('aria-modal', 'true'); big.setAttribute('aria-label', 'Video');
-      big.innerHTML = '<button type="button" class="v-bigback">← Back to videos</button><div class="v-bigframe"></div>';
+      big.innerHTML = '<button type="button" class="v-bigback">← Back to videos</button><div class="v-bigmain"><div class="v-bigframe"></div></div>';
       document.body.appendChild(big);
       big.querySelector('.v-bigback').addEventListener('click', closeBig);
       big.addEventListener('click', (e) => { if (e.target === big) closeBig(); });
@@ -84,7 +158,28 @@ window.VID = (() => {
     lastFocus = document.activeElement;
     const f = big.querySelector('.v-bigframe');
     f.className = 'v-bigframe v-bigframe-' + kind;
-    f.innerHTML = embed(id);
+    // not public yet (preview only): the picture with a Coming soon tag stands in for the player
+    f.innerHTML = notYet
+      ? `${sv && sv.thumb ? `<img src="${esc(sv.thumb)}" alt="">` : ''}<span class="v-soon-tag">Coming soon</span>`
+      : embed(id);
+    // transcript under the video; timestamps jump the video there
+    const main = big.querySelector('.v-bigmain');
+    const oldPanel = main.querySelector('.v-bigtr'); if (oldPanel) oldPanel.remove();
+    const tr = transcriptOf(id);
+    main.classList.toggle('has-tr', !!tr);
+    big.classList.toggle('has-tr', !!tr);
+    if (tr) {
+      const panel = document.createElement('aside');
+      panel.className = 'v-bigtr';
+      panel.setAttribute('aria-label', 'Transcript');
+      const when = sv ? (sv.scheduled ? `Coming on ${date(sv.scheduled)}` : 'Coming soon') : '';
+      panel.innerHTML = `<div class="v-bigtr-in">${sv ? `<h2 class="v-bigtr-title">${esc(sv.title)}</h2><p class="v-bigtr-meta">${when}</p>` : ''}<h3>Transcript</h3>${trLines(tr, !notYet)}</div>`;
+      panel.addEventListener('click', (e) => {
+        const b = e.target.closest('.v-ts'); if (!b || notYet) return;
+        f.innerHTML = embed(id, b.dataset.s);
+      });
+      main.appendChild(panel);
+    }
     big.classList.add('open'); document.body.classList.add('locked');
     big.querySelector('.v-bigback').focus();
   };
@@ -95,6 +190,35 @@ window.VID = (() => {
     if (lastFocus) lastFocus.focus();
   };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && big && big.classList.contains('open')) closeBig(); });
+
+  // Transcript pop-up: a white page that reads like an article
+  let trPop = null, trFrom = null;
+  const openTr = (id) => {
+    const tr = transcriptOf(id); if (!tr) return;
+    const v = findVideo(id) || { title: '', date: '' };
+    if (!trPop) {
+      trPop = document.createElement('div');
+      trPop.className = 'v-trpop';
+      trPop.setAttribute('role', 'dialog'); trPop.setAttribute('aria-modal', 'true'); trPop.setAttribute('aria-label', 'Transcript');
+      trPop.innerHTML = '<div class="v-trbox" tabindex="-1"><button type="button" class="v-trback">← Back to videos</button><div class="v-trinner"></div></div>';
+      document.body.appendChild(trPop);
+      trPop.querySelector('.v-trback').addEventListener('click', closeTr);
+    }
+    trPop.querySelector('.v-trinner').innerHTML =
+      `<h2>${esc(v.title)}</h2><p class="v-trmeta">Transcript${v.date ? ' · ' + date(v.date) : ''}</p>${trLines(tr, false)}`;
+    trFrom = document.activeElement;
+    trPop.classList.add('open'); document.body.classList.add('v-locked');
+    const box = trPop.querySelector('.v-trbox'); box.scrollTop = 0; box.focus({ preventScroll: true });
+  };
+  const closeTr = () => {
+    if (!trPop) return;
+    trPop.classList.remove('open'); document.body.classList.remove('v-locked');
+    if (trFrom) trFrom.focus();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (trPop && trPop.classList.contains('open')) { closeTr(); return; }
+  });
 
   // Hover preview, like YouTube: after a moment the video plays silently in its box,
   // and the thumbnail comes back when the pointer leaves. Only on screens with a mouse,
@@ -128,6 +252,16 @@ window.VID = (() => {
   }
 
   document.addEventListener('click', (e) => {
+    const trBtn = e.target.closest('.v-trsnip');
+    if (trBtn) {
+      // See more: opens the video page, with the transcript under the video.
+      const theCard = trBtn.closest('.v-card');
+      const bigOne = theCard.querySelector('.v-big');
+      if (bigOne) openBig(bigOne.dataset.yt, bigOne.dataset.kind);
+      else if (PREVIEW && theCard.classList.contains('v-soon')) openBig(trBtn.dataset.tr, 'long', true);
+      else openTr(trBtn.dataset.tr);
+      return;
+    }
     const bigBtn = e.target.closest('.v-big');
     if (bigBtn) { openBig(bigBtn.dataset.yt, bigBtn.dataset.kind); return; }
     const box = e.target.closest('.v-yt');
@@ -150,6 +284,8 @@ window.VID = (() => {
       html += `<a class="v-card v-all" href="${allPage}"><span class="v-pic v-pic-${kind} v-all-box">See all</span></a>`;
     }
     el.innerHTML = html;
+    // More than fit on screen: let part of the next video show at the right edge, so people scroll
+    el.classList.toggle('v-more', items.length > (kind === 'shorts' ? 4 : 2));
     el.dispatchEvent(new Event('scroll'));  // arrows re-check after a redraw
   };
 
@@ -199,15 +335,19 @@ window.VID = (() => {
 
   // Coming soon: private videos, shown but not playable. The section hides itself when empty.
   const soon = (el) => {
-    const items = sorted(window.VIDEOS.soon || []);
+    // soonest scheduled first; videos without a scheduled date follow
+    const items = (window.VIDEOS.soon || []).slice().sort((a, b) =>
+      String(a.scheduled || '9999').localeCompare(String(b.scheduled || '9999')) || String(b.date).localeCompare(String(a.date)));
     const section = el.closest('.v-section');
     if (!items.length) { if (section) section.hidden = true; return; }
+    el.classList.toggle('v-more', items.length > (items.every(v => v.kind === 'shorts') ? 4 : 2));
     el.innerHTML = items.map(v => {
       const kind = v.kind === 'shorts' ? 'shorts' : 'long';
       return `<div class="v-card v-soon v-card-${kind}">
       <span class="v-pic v-pic-${kind}">${picture(v, kind)}<span class="v-soon-tag">Coming soon</span></span>
       <span class="v-title">${esc(v.title)}</span>
-      <time class="v-date" datetime="${esc(v.date)}">${date(v.date)}</time>
+      ${v.scheduled ? `<time class="v-date" datetime="${esc(v.scheduled)}">Coming on ${date(v.scheduled)}</time>` : ''}
+      ${PREVIEW ? snippet(ytId(v)) : snippetOff(ytId(v))}
     </div>`;
     }).join('');
   };
