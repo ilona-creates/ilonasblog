@@ -5,7 +5,7 @@
    soon: videos that are still private on YouTube. They show in the Coming soon section and do not play.
    Give each one kind: 'long' or 'shorts' for its picture shape, and scheduled: 'YYYY-MM-DD' for the day it goes live (shown on its card).
    Nothing else to do when it goes public: each time the page opens it asks YouTube whether the video is public yet,
-   and if it is, the video moves up to long or shorts by itself. (You can also move the line by hand.) */
+   and if it is, the video moves up to long or shorts by itself, and shows its scheduled day as its date. (You can also move the line by hand; then set its date to the day it went live.) */
 window.VIDEOS = {
   shorts: [
     { title: 'Now I realise it was not about the gear', date: '2026-11-25', url: 'https://youtu.be/odSNW7znj14', thumb: 'img/videos/short-1.jpg' },
@@ -317,6 +317,8 @@ body.v-locked{overflow:hidden}
     list.splice(i, 1);
     const kind = v.kind === 'shorts' ? 'shorts' : 'long';
     delete v.kind;
+    // the date shown is the day it went live: the day it was scheduled for
+    if (v.scheduled) v.date = v.scheduled;
     (window.VIDEOS[kind] = window.VIDEOS[kind] || []).push(v);
   };
   // Call before the first render: videos already known to be public move at once,
