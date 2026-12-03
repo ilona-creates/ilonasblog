@@ -12,12 +12,13 @@ window.VIDEOS = {
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
+    { title: 'The goal is to express yourself', date: '2026-12-03', url: 'https://youtu.be/_ALPjk_IYk0', thumb: 'img/videos/long-5.jpg' },
+    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-03', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg' },
+    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-02', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg' },
     { title: 'Living in alignment with myself has been helpful for creating and business, but also in my daily life', date: '2026-12-01', url: 'https://youtu.be/PVK8vV4FF-A', thumb: 'img/videos/long-2.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
   ],
   soon: [
-    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-01', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg', kind: 'long', scheduled: '2026-12-03' },
-    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-01', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg', kind: 'long', scheduled: '2026-12-02' }
   ]
 };
 
@@ -279,13 +280,7 @@ body.v-locked{overflow:hidden}
   const row = (el, kind, allPage) => {
     const items = sorted(window.VIDEOS[kind] || []);
     if (!items.length) { el.innerHTML = '<p class="v-empty">Nothing here yet.</p>'; return; }
-    let html = items.slice(0, ROW_MAX).map(v => card(v, kind)).join('');
-    if (items.length >= ROW_MAX) {
-      html += `<a class="v-card v-all" href="${allPage}"><span class="v-pic v-pic-${kind} v-all-box">See all</span></a>`;
-    }
-    el.innerHTML = html;
-    // More than fit on screen: let part of the next video show at the right edge, so people scroll
-    el.classList.toggle('v-more', items.length > (kind === 'shorts' ? 4 : 2));
+    el.innerHTML = items.slice(0, ROW_MAX).map(v => card(v, kind)).join('');
     el.dispatchEvent(new Event('scroll'));  // arrows re-check after a redraw
   };
 
@@ -336,22 +331,31 @@ body.v-locked{overflow:hidden}
   };
 
   // Coming soon: private videos, shown but not playable. The section hides itself when empty.
-  const soon = (el) => {
-    // soonest scheduled first; videos without a scheduled date follow
-    const items = (window.VIDEOS.soon || []).slice().sort((a, b) =>
-      String(a.scheduled || '9999').localeCompare(String(b.scheduled || '9999')) || String(b.date).localeCompare(String(a.date)));
-    const section = el.closest('.v-section');
-    if (!items.length) { if (section) section.hidden = true; return; }
-    el.classList.toggle('v-more', items.length > (items.every(v => v.kind === 'shorts') ? 4 : 2));
-    el.innerHTML = items.map(v => {
-      const kind = v.kind === 'shorts' ? 'shorts' : 'long';
-      return `<div class="v-card v-soon v-card-${kind}">
+  const soonCard = (v) => {
+    const kind = v.kind === 'shorts' ? 'shorts' : 'long';
+    return `<div class="v-card v-soon v-card-${kind}">
       <span class="v-pic v-pic-${kind}">${picture(v, kind)}<span class="v-soon-tag">Coming soon</span></span>
       <span class="v-title">${esc(v.title)}</span>
       ${v.scheduled ? `<time class="v-date" datetime="${esc(v.scheduled)}">Coming on ${date(v.scheduled)}</time>` : ''}
       ${PREVIEW ? snippet(ytId(v)) : snippetOff(ytId(v))}
     </div>`;
-    }).join('');
+  };
+  // soonest scheduled first; videos without a scheduled date follow
+  const soonItems = () => (window.VIDEOS.soon || []).slice().sort((a, b) =>
+    String(a.scheduled || '9999').localeCompare(String(b.scheduled || '9999')) || String(b.date).localeCompare(String(a.date)));
+  // the Coming soon row on the videos page; it hides itself when empty
+  const soon = (el) => {
+    const items = soonItems();
+    const section = el.closest('.v-section');
+    if (!items.length) { if (section) section.hidden = true; return; }
+    if (section) section.hidden = false;
+    el.innerHTML = items.slice(0, ROW_MAX).map(soonCard).join('');
+    el.dispatchEvent(new Event('scroll'));  // arrows re-check after a redraw
+  };
+  // the Coming soon page: every video that is not public yet
+  const soonGrid = (el) => {
+    const items = soonItems();
+    el.innerHTML = items.length ? items.map(soonCard).join('') : '<p class="v-empty">Nothing coming soon right now.</p>';
   };
 
   // A full page of every video, in a grid
@@ -374,5 +378,5 @@ body.v-locked{overflow:hidden}
     update();
   };
 
-  return { row, grid, arrows, soon, watch };
+  return { row, grid, arrows, soon, soonGrid, watch };
 })();
