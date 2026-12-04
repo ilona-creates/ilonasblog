@@ -8,14 +8,14 @@
    and if it is, the video moves up to long or shorts by itself, and shows its scheduled day as its date. (You can also move the line by hand; then set its date to the day it went live.) */
 window.VIDEOS = {
   shorts: [
+    { title: 'Our online presence is like a shophouse', date: '2026-12-04', url: 'https://youtube.com/shorts/6Hk2B9XLv-s', thumb: 'img/videos/short-5.jpg' },
+    { title: 'How I naturally stopped people pleasing', date: '2026-12-04', url: 'https://youtube.com/shorts/71-zR_35rjI', thumb: 'img/videos/short-3.jpg' },
     { title: 'Now I realise it was not about the gear', date: '2026-11-25', url: 'https://youtu.be/odSNW7znj14', thumb: 'img/videos/short-1.jpg' },
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
     { title: 'The goal is to express yourself', date: '2026-12-03', url: 'https://youtu.be/_ALPjk_IYk0', thumb: 'img/videos/long-5.jpg' },
     { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-03', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg' },
-    { title: 'Feels like we’re coming back to having shophouses again, digital ones this time', date: '2026-12-02', url: 'https://youtu.be/X9hsPDFvGcY', thumb: 'img/videos/long-3.jpg' },
-    { title: 'Living in alignment with myself has been helpful for creating and business, but also in my daily life', date: '2026-12-01', url: 'https://youtu.be/PVK8vV4FF-A', thumb: 'img/videos/long-2.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
   ],
   soon: [
