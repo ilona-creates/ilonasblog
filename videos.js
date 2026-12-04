@@ -3,6 +3,7 @@
    A YouTube link (watch, youtu.be or shorts) plays right in its box, and its picture from YouTube is used unless you give a thumb.
    Any other link opens where the video is hosted.
    soon: videos that are still private on YouTube. They show in the Coming soon section and do not play.
+   (Optional tkey: a name for its transcript in transcripts.js while it has no link yet.)
    Give each one kind: 'long' or 'shorts' for its picture shape, and scheduled: 'YYYY-MM-DD' for the day it goes live (shown on its card).
    Nothing else to do when it goes public: each time the page opens it asks YouTube whether the video is public yet,
    and if it is, the video moves up to long or shorts by itself, and shows its scheduled day as its date. (You can also move the line by hand; then set its date to the day it went live.) */
@@ -14,11 +15,10 @@ window.VIDEOS = {
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
-    { title: 'The goal is to express yourself', date: '2026-12-03', url: 'https://youtu.be/_ALPjk_IYk0', thumb: 'img/videos/long-5.jpg' },
-    { title: 'If we ‘find our style’ only by looking at others', date: '2026-12-03', url: 'https://youtu.be/xOOGxf1MKPw', thumb: 'img/videos/long-4.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
   ],
   soon: [
+    { title: 'How to find your own creative style as a beginner', date: '2026-12-04', url: 'https://youtube.com/shorts/1uL1t3Yzhuc', thumb: 'img/videos/short-9.jpg', kind: 'shorts' }
   ]
 };
 
@@ -50,7 +50,7 @@ window.VID = (() => {
   const transcriptOf = (id) => { const t = (window.TRANSCRIPTS || {})[id]; return t && t.length ? t : null; };
   const findVideo = (id) => {
     const all = [].concat(window.VIDEOS.shorts || [], window.VIDEOS.long || [], window.VIDEOS.soon || []);
-    return all.find(v => ytId(v) === id) || null;
+    return all.find(v => (ytId(v) && ytId(v) === id) || v.tkey === id) || null;
   };
   // A box under the video: first two lines of the transcript, and See more to open all of it
   const snippet = (id) => {
@@ -259,7 +259,11 @@ body.v-locked{overflow:hidden}
       const theCard = trBtn.closest('.v-card');
       const bigOne = theCard.querySelector('.v-big');
       if (bigOne) openBig(bigOne.dataset.yt, bigOne.dataset.kind);
-      else if (PREVIEW && theCard.classList.contains('v-soon')) openBig(trBtn.dataset.tr, 'long', true);
+      else if (PREVIEW && theCard.classList.contains('v-soon')) {
+        // preview only: a video with a link gets its video page; one without a link opens the transcript page
+        const sv = findVideo(trBtn.dataset.tr);
+        if (sv && ytId(sv)) openBig(trBtn.dataset.tr, 'long', true); else openTr(trBtn.dataset.tr);
+      }
       else openTr(trBtn.dataset.tr);
       return;
     }
@@ -337,7 +341,7 @@ body.v-locked{overflow:hidden}
       <span class="v-pic v-pic-${kind}">${picture(v, kind)}<span class="v-soon-tag">Coming soon</span></span>
       <span class="v-title">${esc(v.title)}</span>
       ${v.scheduled ? `<time class="v-date" datetime="${esc(v.scheduled)}">Coming on ${date(v.scheduled)}</time>` : ''}
-      ${PREVIEW ? snippet(ytId(v)) : snippetOff(ytId(v))}
+      ${PREVIEW ? snippet(v.tkey || ytId(v)) : snippetOff(v.tkey || ytId(v))}
     </div>`;
   };
   // soonest scheduled first; videos without a scheduled date follow
