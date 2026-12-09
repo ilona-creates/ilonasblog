@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choose your topic</title>
-<meta name="description" content="Spent months looking for the best topic for your one-person expertise business? Get the method to finally choose one.">
+<meta name="description" content="Spent months looking for the best topic for your solo, expertise-based business? Get the method to finally choose one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,12 +12,12 @@
 :root{color-scheme:light;--paper:#fff;--ink:#1c1c1c;--body:#3a3f47;--ink-soft:#6b7280;--violet:#5a55c8;--serif:'Lora',Georgia,serif;
   --s2:clamp(16px,2.8vh,26px);--s3:clamp(24px,4.4vh,40px);--col:min(100%,460px)}
 *{margin:0;padding:0;box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
-.page{height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px clamp(24px,6vw,48px)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.page{--gut:clamp(24px,6vw,48px)}
+.hero{min-height:calc(100dvh - 64px);display:flex;align-items:center;justify-content:center;padding:20px var(--gut)}
 .box{width:100%;max-width:780px;text-align:center}
 .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-h1{margin-top:var(--s2);font-weight:600;font-size:clamp(24px,3.6vw,44px);line-height:1.22;letter-spacing:-.008em}
+h1{margin-top:var(--s2);font-weight:600;font-size:clamp(24px,min(3.6vw,4.4vh),44px);line-height:1.22;letter-spacing:-.008em}
 h1 span,h1 em{display:block;width:min(100%,19em);margin-left:auto;margin-right:auto;text-wrap:balance}
 h1 em{width:min(100%,21.5em);font-size:.965em;line-height:1.3;margin-top:.45em;font-style:italic;color:var(--violet)}
 .gets{width:var(--col);margin:var(--s3) auto 0;text-align:left;list-style:none;display:grid;gap:clamp(8px,1.4vh,12px)}
@@ -33,7 +33,16 @@ h1 em{width:min(100%,21.5em);font-size:.965em;line-height:1.3;margin-top:.45em;f
 .sub-msg{font-size:14px;margin-top:8px;color:var(--ink-soft)}.sub-msg:empty{display:none}.sub-msg.err{color:#a3261b}
 .fine{margin-top:14px;font-size:13px;color:var(--ink-soft)}
 @media (max-width:375px){h1{font-size:22px}}
-@media (max-height:640px){:root{--s2:12px;--s3:18px}.page{padding:12px clamp(20px,6vw,48px)}h1{font-size:clamp(20px,2.6vw,26px)}.gets{gap:4px}.gets li{font-size:14px}.sub-form input,.sub-form button{min-height:42px}.sub-form button{margin-top:8px}.fine{margin-top:8px}}
+@media (max-height:780px){:root{--s3:20px}.gets{gap:8px}.fine{margin-top:10px}}
+@media (max-height:640px){:root{--s2:12px;--s3:18px}.hero{padding:10px var(--gut)}h1{font-size:clamp(20px,2.6vw,26px)}.gets{gap:4px}.gets li{font-size:14px}.sub-form input,.sub-form button{min-height:42px}.sub-form button{margin-top:8px}.fine{margin-top:8px}}
+.band{background:#f3f3f6;padding:0 var(--gut)}
+.about{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:stretch;padding:clamp(48px,9vh,88px) 0}
+.about .photo{width:100%;height:100%;min-height:320px;border-radius:14px;object-fit:cover;object-position:50% 30%}
+.about .txt{font-size:16.5px;line-height:1.65;color:var(--body);align-self:center}
+.about .txt p+p{margin-top:1em}
+.about .sig{display:block;width:150px;height:auto;margin-top:18px}
+.about .txt .lead{font-size:19px;line-height:1.5;color:var(--ink);font-weight:500}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:28px}.about .photo{height:auto;aspect-ratio:4/3;min-height:0;object-position:50% 30%}.about .txt{font-size:16px}}
 .owner-back{position:fixed;top:14px;right:14px;z-index:5;font-family:var(--serif);font-size:13px;line-height:1;font-weight:500;color:var(--violet);background:rgba(90,85,200,.07);border:1px solid rgba(90,85,200,.22);border-radius:999px;padding:7px 12px;text-decoration:none}
 .owner-back:hover{background:rgba(90,85,200,.14)}
 </style>
@@ -43,16 +52,17 @@ h1 em{width:min(100%,21.5em);font-size:.965em;line-height:1.3;margin-top:.45em;f
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ilona Melnychuk">
-<meta property="og:title" content="Spent months looking for the best topic for your one-person expertise business?">
+<meta property="og:title" content="Spent months looking for the best topic for your solo, expertise-based business?">
 <meta property="og:description" content="Get the method to finally choose one.">
 <meta property="og:image" content="https://ilonamelnychuk.com/img/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="page">
+ <div class="hero">
   <main class="box">
     <p class="eyebrow">Choosing a topic</p>
-    <h1><span>You’ve searched for months and still can’t choose a topic for your one-person expertise business.</span><em>Know exactly how to find your topic, so you can start building</em></h1>
+    <h1><span>You’ve spent months looking for the ‘best topic’ for your solo expertise-based business and still you can’t choose what you want to teach.</span><em>Know exactly how to find your topic, so you can start building</em></h1>
     <ul class="gets">
       <li>What a good topic looks like</li>
       <li>The characteristic of a topic that attracts the largest audience</li>
@@ -66,8 +76,21 @@ h1 em{width:min(100%,21.5em);font-size:.965em;line-height:1.3;margin-top:.45em;f
     </form>
     <p class="fine">Free. Unsubscribe anytime.</p>
   </main>
+ </div>
+ <div class="band">
+ <section class="about" aria-label="About Ilona">
+  <img class="photo" src="img/3.jpg" alt="Ilona smiling" width="200" height="200">
+  <div class="txt">
+   <p class="lead">Hi, I'm Ilona. I help people like you find and test their ideas for solo, expertise-based businesses</p>
+   <p>My method is simple: well-known problem, your unique approach, tested on social media.</p>
+   <p>I've helped people with super diverse backgrounds (but same problems), including a YouTuber find and test a topic for a course, an ex-investment banker turn his experience into high-ticket advising, and a startup founder to find a niche angle for his startup.</p>
+   <p>I’d be honoured to guide you too.</p>
+   <img class="sig" src="img/signature.png" alt="Ilona Melnychuk (signature)">
+  </div>
+ </section>
+ </div>
 </div>
-<script src="writing.js?v=20261209-1604"></script>
+<script src="writing.js?v=20261209-1718"></script>
 <script>IM.subscribe();</script>
 <script>
 /* Owner preview only: a way back to the article. Never shows on the live site. */
