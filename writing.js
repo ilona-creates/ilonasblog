@@ -102,10 +102,10 @@ window.IM = (() => {
   const cameFrom = () => { try { return sessionStorage.getItem('came_from') || 'Direct'; } catch (e) { return 'Direct'; } };
 
   // Subscribe form (side panel)
-  const subscribe = () => {
+  const subscribe = (root = document) => {
     // Sign-ups go to the "Letters Sign Ups" Google Sheet through this Apps Script web app.
     const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzw9wyXwMTSFJONKj966KFxY6Oro766nk0WeEp7Fhz71z_beQZRb3x3Um3kJ_GO4t6YxA/exec';
-    document.querySelectorAll('form.sub-form').forEach(form => {
+    root.querySelectorAll('form.sub-form').forEach(form => {
       const input = form.querySelector('input[type=email]');
       const msg = form.querySelector('.sub-msg');
       form.addEventListener('submit', async (e) => {
@@ -125,6 +125,7 @@ window.IM = (() => {
             page: location.pathname + location.hash,
             came_from: cameFrom()
           }) });
+          if (form.dataset.redirect) { location.href = form.dataset.redirect; return; }
           form.innerHTML = '<p class="sub-done">Thank you. New pieces will come to your inbox.</p>';
         } catch (err) {
           msg.className = 'sub-msg err'; msg.textContent = 'Something went wrong. Please try again.';
@@ -133,5 +134,33 @@ window.IM = (() => {
     });
   };
 
-  return { collect, renderPanel, renderArchive, subscribe, formatDates, fullDate };
+  // Subscribe bar fixed to the bottom of pages that have no subscribe panel of their own
+  // (videos, archive). Same form and sign-up sheet as the writing page.
+  const subBar = () => {
+    if (document.querySelector('.sub-bar, form.sub-form')) return;
+    const st = document.createElement('style');
+    st.textContent = '.sub-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #e3e5e8;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}'
+      + '.sub-bar-in{max-width:640px;margin:0 auto}'
+      + '.sub-bar .side-p{font-family:inherit;font-size:15px;margin:0 0 4px;color:var(--ink-soft,#5a6474)}'
+      + '.sub-bar .sub-row{display:flex;gap:8px;align-items:stretch}'
+      + '.sub-bar .sub-row label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
+      + '.sub-bar .sub-row input{flex:1 1 auto;width:0;font:inherit;font-size:16px;color:var(--ink,#000);background:transparent;border:0;border-bottom:1px solid #c9ccd2;border-radius:0;padding:8px 0;min-height:40px}'
+      + '.sub-bar .sub-row input:focus{outline:none;border-bottom-color:var(--ink,#000)}'
+      + '.sub-bar .sub-row button{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink-soft,#5a6474);background:#fff;border:1px solid #c9ccd2;border-radius:4px;padding:0 14px;min-height:40px;cursor:pointer}'
+      + '.sub-bar .sub-row button:hover{border-color:#8f949c;color:var(--ink,#000)}'
+      + '.sub-bar .sub-msg{font-size:15px;margin-top:6px;color:var(--ink-soft,#5a6474)}.sub-bar .sub-msg:empty{display:none}.sub-bar .sub-msg.err{color:#a3261b}'
+      + '.sub-bar .sub-done{margin:0;font-size:16px;color:var(--ink,#000)}'
+      + 'body{padding-bottom:92px}';
+    document.head.appendChild(st);
+    const bar = document.createElement('section');
+    bar.className = 'sub-bar';
+    bar.setAttribute('aria-label', 'Subscribe');
+    bar.innerHTML = '<div class="sub-bar-in"><form class="sub-form" novalidate><p class="side-p">Get new writing and videos in your inbox</p>'
+      + '<div class="sub-row"><label for="sub-email-bar">Email</label><input id="sub-email-bar" name="email" type="email" autocomplete="email" placeholder="Your email" required>'
+      + '<button type="submit">Subscribe</button></div><div class="sub-msg" role="status"></div></form></div>';
+    document.body.appendChild(bar);
+    subscribe(bar);
+  };
+
+  return { collect, renderPanel, renderArchive, subscribe, subBar, formatDates, fullDate };
 })();

@@ -106,6 +106,9 @@ main .wrap{max-width:calc(36em + 64px)}
 .note .text a{color:#1a47e5;text-decoration:none}.note .text a:hover{text-decoration:underline}
 .note .text figure{margin:1.4em 0;max-width:100%}.note .text img{display:block;width:100%;max-width:100%;height:auto;border-radius:6px;border:1px solid #e6e6e6;box-sizing:border-box}.note .text figcaption{margin-top:10px;font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--ink-soft)}
 .note .text ol{margin:0 0 1.05em;padding-left:1.4em}.note .text ol li{margin:0 0 .6em;padding-left:.2em}
+.note.has-lp .date{display:inline-block;margin:0 12px 0 0;vertical-align:middle}
+.lp-flag{display:inline-block;vertical-align:middle;font-family:var(--sans);font-size:12px;line-height:1;font-weight:500;letter-spacing:.01em;text-transform:none;color:#5a55c8;background:rgba(90,85,200,.07);border:1px solid rgba(90,85,200,.22);border-radius:999px;padding:5px 10px;text-decoration:none;transition:background .2s ease}
+.lp-flag:hover{background:rgba(90,85,200,.14)}
 .text .subhead{font-family:var(--sans);font-weight:600;font-size:22px;line-height:1.3;letter-spacing:-.005em;color:var(--ink);margin:0 0 1.1em;text-wrap:balance}
 /* a quote: one line of larger type, with purple quote marks */
 .note.quote .text{font-family:var(--sans);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
@@ -179,7 +182,7 @@ body.locked{overflow:hidden}
 
     <!-- Copy this block for each new note, newest first. Long pieces get a "Read the full piece" button automatically.
          The title is optional: without an <h2>, the side panel shows the opening words. -->
-    <article class="note" id="specific-topic-for-a-lifestyle-business">
+    <article class="note" id="specific-topic-for-a-lifestyle-business" data-landing="choose-your-topic.html">
       <time class="date" datetime="2026-12-08">8 December, 2026</time>
       <h2><a href="#specific-topic-for-a-lifestyle-business">You’ve spent months looking for the ‘best topic’ for your education business and still you can’t choose what you want to teach.<br>Here’s what’s going wrong and how to finally choose one.</a></h2>
       <div class="text">
@@ -847,7 +850,18 @@ body.locked{overflow:hidden}
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
 }
 </script>
-<script src="writing.js?v=20261209-1148"></script>
+<script src="writing.js?v=20261209-1243"></script>
 <script>{ IM.formatDates(document); IM.subscribe(); IM.renderPanel(IM.collect(document), ''); }</script>
+<script>
+/* Owner preview only: flag articles that have a landing page. Never shows on the live site. */
+if (/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)) {
+  document.querySelectorAll('article.note[data-landing]').forEach(a => {
+    const t = a.querySelector('time.date'); if (!t) return;
+    const b = document.createElement('a');
+    b.className = 'lp-flag'; b.href = a.dataset.landing; b.textContent = 'Landing page exists for this';
+    a.classList.add('has-lp'); t.insertAdjacentElement('afterend', b);
+  });
+}
+</script>
 </body>
 </html>
