@@ -124,6 +124,7 @@ main .wrap{max-width:calc(36em + 64px)}
 .note.is-long .text{max-height:var(--preview,70vh);overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .read-btn{display:none;font:inherit;font-size:17px;font-weight:600;color:var(--ink-soft);background:#fff;border:1.5px solid #c9ccd2;border-radius:4px;padding:11px 26px;min-height:48px;cursor:pointer;margin-top:8px;transition:border-color .2s ease,color .2s ease}
 .note.is-long .read-btn{display:inline-block}
+.pop-sub{max-width:420px;margin:44px 0 12px;padding-top:24px;border-top:1px solid #e3e5e8}.pop-sub .side-p{margin:0 0 6px}
 .read-btn:hover{border-color:#8f949c;color:var(--ink)}.read-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pop{position:fixed;inset:0;z-index:50;display:none;background:#fff}
 .pop.open{display:flex}
@@ -167,7 +168,7 @@ body.locked{overflow:hidden}
   <h2 class="m-list-title">All my writing</h2>
   <section class="side-block" aria-label="Subscribe">
     <form class="sub-form" novalidate>
-      <p class="side-p">Get these in your inbox</p>
+      <p class="side-p">Get new lessons in your inbox</p>
       <div class="sub-row">
         <label for="sub-email">Email</label>
         <input id="sub-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
@@ -187,6 +188,22 @@ body.locked{overflow:hidden}
 
     <!-- Copy this block for each new note, newest first. Long pieces get a "Read the full piece" button automatically.
          The title is optional: without an <h2>, the side panel shows the opening words. -->
+    <article class="note" id="three-ways-to-solve-problems-creatively">
+      <time class="date" datetime="2026-12-11">11 December, 2026</time>
+      <h2><a href="#three-ways-to-solve-problems-creatively">There are 3 ways to solve problems creatively and get paid for it</a></h2>
+      <div class="text">
+        <h3 class="subhead">You work for an employer</h3>
+        <p>You get handed a problem. You can solve it creatively (in most cases). You don’t need to do marketing. You get paid the amount you agreed on your contract.</p>
+        <h3 class="subhead">You sell on a platform</h3>
+        <p>You choose a problem you’d like to solve for people. You solve it creatively by creating a product. You sell it on a platform (Udemy, Etsy, Coursera, Skillshare, etc). You don’t need to do your own marketing, the platform does that for you. You get paid when you sell.</p>
+        <h3 class="subhead">You create your own end-to-end business</h3>
+        <p>You choose a problem you’d like to solve for people. You solve it creatively by creating a product. You do your own marketing. You get paid when you sell. The amount you get paid depends on the quality of every part of the process–the value of the problem, your product, your marketing.</p>
+        <p>There isn’t a right or wrong path. There are millions of people in each category. Each one had a different level of control, possibility of creativity, expression, effort and money at the end–lowest to highest from the employment path to the business path. The wrong path is the one you’re not enjoying being on.</p>
+        <p>I teach people who’d like to thrive in the third category. I teach them how to find a problem to solve, how to create a complete product and how to sell it with their marketing. Subscribe to get the lessons as they come out.</p>
+      </div>
+      <p class="place">Phnom Penh, 11:06 ICT</p>
+    </article>
+
     <article class="note" id="specific-topic-for-a-lifestyle-business" data-landing="choose-your-topic.html">
       <time class="date" datetime="2026-12-08">8 December, 2026</time>
       <h2><a href="#specific-topic-for-a-lifestyle-business">You’ve spent months looking for the ‘best topic’ for your solo expertise-based business and still you can’t choose what you want to teach.</a></h2>
@@ -786,6 +803,13 @@ body.locked{overflow:hidden}
       <time class="date" id="pop-date"></time>
       <h2 id="pop-title"></h2>
       <div class="text" id="pop-text"></div>
+      <section class="pop-sub" aria-label="Subscribe">
+        <form class="sub-form" novalidate>
+          <p class="side-p">Get new lessons in your inbox</p>
+          <div class="sub-row"><label for="sub-email-pop">Email</label><input id="sub-email-pop" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Subscribe</button></div>
+          <div class="sub-msg" role="status"></div>
+        </form>
+      </section>
     </div>
   </div>
 </div>
@@ -856,7 +880,7 @@ body.locked{overflow:hidden}
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
 }
 </script>
-<script src="writing.js?v=20261211-1102"></script>
+<script src="writing.js?v=20261211-1112"></script>
 <script>{ IM.formatDates(document); IM.subscribe(); IM.renderPanel(IM.collect(document), ''); }</script>
 <script>
 /* Owner preview only: flag articles that have a landing page. Never shows on the live site. */

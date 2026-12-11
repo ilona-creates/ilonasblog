@@ -126,7 +126,7 @@ window.IM = (() => {
             came_from: cameFrom()
           }) });
           if (form.dataset.redirect) { location.href = form.dataset.redirect; return; }
-          form.innerHTML = '<p class="sub-done">Thank you. New pieces will come to your inbox.</p>';
+          form.innerHTML = '<p class="sub-done">Thank you. New lessons will come to your inbox.</p>';
         } catch (err) {
           msg.className = 'sub-msg err'; msg.textContent = 'Something went wrong. Please try again.';
         }
@@ -155,7 +155,7 @@ window.IM = (() => {
     const bar = document.createElement('section');
     bar.className = 'sub-bar';
     bar.setAttribute('aria-label', 'Subscribe');
-    bar.innerHTML = '<div class="sub-bar-in"><form class="sub-form" novalidate><p class="side-p">Get new writing and videos in your inbox</p>'
+    bar.innerHTML = '<div class="sub-bar-in"><form class="sub-form" novalidate><p class="side-p">Get new lessons in your inbox</p>'
       + '<div class="sub-row"><label for="sub-email-bar">Email</label><input id="sub-email-bar" name="email" type="email" autocomplete="email" placeholder="Your email" required>'
       + '<button type="submit">Subscribe</button></div><div class="sub-msg" role="status"></div></form></div>';
     document.body.appendChild(bar);
