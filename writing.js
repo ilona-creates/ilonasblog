@@ -47,7 +47,7 @@ window.IM = (() => {
       html += `<li><a href="${base}#${esc(n.id)}" title="${esc(n.title)}">${esc(n.title)}</a><time datetime="${esc(n.iso)}">${n.d} ${MONTHS[n.m - 1].slice(0, 3)}</time></li>`;
     });
     if (month) html += '</ul>';
-    if (items.length >= PANEL_MAX) html += '<a class="side-all" href="archive.html">See all</a>';
+    if (items.length >= PANEL_MAX) html += '<a class="side-all" href="/archive">See all</a>';
     box.innerHTML = html;
   };
 
@@ -65,7 +65,7 @@ window.IM = (() => {
         html += `<h3 class="arc-month">${MONTHS[n.m - 1]}</h3><ul class="arc-list">`;
         month = n.m;
       }
-      html += `<li><a href="notes.html#${esc(n.id)}">${esc(n.title)}</a><time datetime="${esc(n.iso)}">${n.d} ${MONTHS[n.m - 1].slice(0, 3)}</time></li>`;
+      html += `<li><a href="/notes#${esc(n.id)}">${esc(n.title)}</a><time datetime="${esc(n.iso)}">${n.d} ${MONTHS[n.m - 1].slice(0, 3)}</time></li>`;
     });
     if (month) html += '</ul>';
     el.innerHTML = html || '<p class="arc-empty">Nothing published yet.</p>';
