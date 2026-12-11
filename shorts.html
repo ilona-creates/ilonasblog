@@ -21,6 +21,11 @@ header{padding:28px 0}
 .tabs{display:flex;gap:24px}
 .nav-link{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding:10px 0 4px;transition:border-color .2s ease}
 .nav-link:hover{border-bottom-color:var(--ink)}
+.nav-link{display:inline-flex;align-items:center;gap:8px}
+.nav-link .ico{flex:none;color:#5a55c8}
+.nav-link .ico-pen{width:21px;height:23px}
+.nav-link .ico-yt{width:25px;height:18px}
+@media (max-width:720px){.tabs .nav-link{gap:6px;font-size:13px;letter-spacing:.03em;white-space:nowrap}.tabs{gap:14px}.nav-link .ico-pen{width:17px;height:19px}.nav-link .ico-yt{width:20px;height:14px}}
 .nav-link[aria-current]{color:#5a55c8;border-bottom-color:#5a55c8}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 main{flex:1;padding-bottom:80px}
@@ -126,7 +131,7 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 <header>
   <div class="wrap header-inner">
     <a class="brand-name" href="index.html">Ilona Melnychuk</a>
-    <nav class="tabs"><a class="nav-link" href="notes.html">Writing</a><a class="nav-link" href="videos.html" aria-current="page">Videos</a></nav>
+    <nav class="tabs"><a class="nav-link" href="notes.html"><svg class="ico ico-pen" viewBox="2 1 20 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(35 12 12)"><path d="M12 22 C8.3 16.6 7 12.2 8.4 8 L9.8 3 H14.2 L15.6 8 C17 12.2 15.7 16.6 12 22 Z"/><path d="M12 22 V12.6"/><circle cx="12" cy="11.3" r="1.25"/><path d="M8.5 7.6 H15.5"/></g></svg>Written lessons</a><a class="nav-link" href="videos.html" aria-current="page"><svg class="ico ico-yt" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="26" height="18" rx="5.2"/><path d="M11.4 6.4 18.4 10 11.4 13.6Z"/></svg>Video lessons</a></nav>
   </div>
 </header>
 <main>
@@ -137,9 +142,9 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
   </div>
 </main>
 <footer class="page">© Ilona Melnychuk</footer>
-<script src="writing.js?v=20261210-1409"></script>
-<script src="transcripts.js?v=20261210-1409"></script>
-<script src="videos.js?v=20261210-1409"></script>
+<script src="writing.js?v=20261211-1102"></script>
+<script src="transcripts.js?v=20261211-1102"></script>
+<script src="videos.js?v=20261211-1102"></script>
 <script>
 {
   const render = () => VID.grid(document.getElementById('grid'), 'shorts');
