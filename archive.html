@@ -38,6 +38,9 @@ header{padding:28px 0}
 .link:hover{color:var(--blue-ink);text-decoration-color:var(--blue)}
 a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 footer.page{padding:48px 0 56px;text-align:center;font-size:16px;color:var(--ink-soft);border-top:1px solid var(--rule)}
+.foot-title{margin:0 0 10px;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#5a55c8}
+.foot-note{max-width:34em;margin:0 auto 20px;padding:0 24px;line-height:1.6;text-wrap:balance}
+footer.page .foot-copy{margin:0}
 @media (max-width:720px){body{font-size:18px}.wrap{padding:0 24px}.brand-name,.nav-link{font-size:15px;letter-spacing:.04em}}
 
 main .wrap{max-width:calc(36em + 64px)}
@@ -153,7 +156,11 @@ body.locked{overflow:hidden}
     <div id="archive" style="padding-bottom:80px"></div>
   </div>
 </main>
-<footer class="page">© Ilona Melnychuk</footer>
+<footer class="page">
+  <p class="foot-title">Philosophy</p>
+  <p class="foot-note">I believe that solving problems that people care about, by expressing your core ideas and beliefs, is not only nice and cute, but actually the only way solo businesses can become successful in our era of AI. I teach you how to use your edge to solve a valuable problem and make money from it.</p>
+  <p class="foot-copy">© Ilona Melnychuk</p>
+</footer>
 </div>
 </div>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Writing">
@@ -162,7 +169,7 @@ body.locked{overflow:hidden}
     <div class="pop-inner" id="pop-inner"></div>
   </div>
 </div>
-<script src="writing.js?v=20261212-1351"></script>
+<script src="writing.js?v=20261212-1354"></script>
 <script>
 {
   const el = document.getElementById('archive');

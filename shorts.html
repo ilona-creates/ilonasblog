@@ -33,6 +33,9 @@ main{flex:1;padding-bottom:80px}
 .back{display:inline-block;font-size:16px;color:var(--ink-soft);text-decoration:none;padding:10px 0;margin-top:16px}
 .back:hover{color:var(--ink)}
 footer.page{padding:48px 0 56px;text-align:center;font-size:16px;color:var(--ink-soft);border-top:1px solid var(--rule)}
+.foot-title{margin:0 0 10px;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#5a55c8}
+.foot-note{max-width:34em;margin:0 auto 20px;padding:0 24px;line-height:1.6;text-wrap:balance}
+footer.page .foot-copy{margin:0}
 
 /* sections */
 .v-section{margin-top:48px}
@@ -141,10 +144,14 @@ main{font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased}
     <div class="v-grid v-grid-shorts" id="grid"></div>
   </div>
 </main>
-<footer class="page">© Ilona Melnychuk</footer>
-<script src="writing.js?v=20261212-1351"></script>
-<script src="transcripts.js?v=20261212-1351"></script>
-<script src="videos.js?v=20261212-1351"></script>
+<footer class="page">
+  <p class="foot-title">Philosophy</p>
+  <p class="foot-note">I believe that solving problems that people care about, by expressing your core ideas and beliefs, is not only nice and cute, but actually the only way solo businesses can become successful in our era of AI. I teach you how to use your edge to solve a valuable problem and make money from it.</p>
+  <p class="foot-copy">© Ilona Melnychuk</p>
+</footer>
+<script src="writing.js?v=20261212-1354"></script>
+<script src="transcripts.js?v=20261212-1354"></script>
+<script src="videos.js?v=20261212-1354"></script>
 <script>
 {
   const render = () => VID.grid(document.getElementById('grid'), 'shorts');
