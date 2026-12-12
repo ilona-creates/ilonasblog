@@ -16,6 +16,7 @@ window.VIDEOS = {
     { title: 'Identity, becoming – we never stop becoming something new', date: '2026-11-24', url: 'https://youtu.be/vcFURRJd5uM', thumb: 'img/videos/short-2.jpg' }
   ],
   long: [
+    { title: 'Can’t find your creative style? Do this first.', date: '2026-12-12', url: 'https://youtu.be/apXz9AiXhgk', thumb: 'img/videos/long-2.jpg' },
     { title: 'I didn’t realise how much of a startup (or any online business) is creating content', date: '2026-11-24', url: 'https://youtu.be/p7-MUbd5IA8', thumb: 'img/videos/long-1.jpg' }
   ],
   soon: [
